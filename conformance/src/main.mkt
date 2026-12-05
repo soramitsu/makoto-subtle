@@ -1,0 +1,26 @@
+fn main() -> u8 uses io {
+    let count = match read_byte() { Some(v) => v as usize, None => { return 1; } };
+    let mut r: usize = 0;
+    while r < count decreases count - r {
+        let mut fields = [0u8; 5];
+        let mut left = [0u8; 16];
+        let mut right = [0u8; 16];
+        let mut i: usize = 0;
+        while i < 37 decreases 37 - i {
+            let v = match read_byte() { Some(b) => b, None => { return 1; } };
+            if i < 5 { fields[i] = v; }
+            else if i < 21 { left[i - 5] = v; }
+            else { right[i - 21] = v; }
+            i += 1;
+        }
+        let choice = match subtle::from_byte(fields[2] & 1) { Some(v) => v, None => { return 2; } };
+        let scalar = subtle::reveal(subtle::byte_equal(fields[0], fields[1]));
+        let selected = subtle::select_byte(fields[0], fields[1], choice);
+        let range = subtle::reveal(subtle::equal_range(&left, fields[2] as usize, &right, fields[3] as usize, fields[4] as usize));
+        let full = subtle::reveal(subtle::equal(&left, &right));
+        print_uint(if scalar { 1 } else { 0 }); print_str(" "); print_uint(selected as u64);
+        print_str(" "); print_uint(if range { 1 } else { 0 }); print_str(" "); print_uint(if full { 1 } else { 0 }); println();
+        r += 1;
+    }
+    0
+}

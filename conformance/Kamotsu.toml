@@ -1,0 +1,13 @@
+[package]
+name = "subtle_vectors"
+version = "0.1.0"
+edition = "2027"
+
+[toolchain]
+makoto = "0.1.0"
+
+[dependencies]
+subtle = { path = ".." }
+
+[capabilities]
+io = true

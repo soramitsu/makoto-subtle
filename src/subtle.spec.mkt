@@ -1,0 +1,18 @@
+/// A choice produced by an equality comparison. Its representation is always 0 or 1.
+#[derive(Copy)]
+pub struct Choice {
+    value: u8,
+}
+
+/// Reveal the Boolean result after all comparisons that depend on it have finished.
+pub fn reveal(c: Choice) -> bool;
+/// Convert exactly 0 or 1 into a choice.
+pub fn from_byte(v: u8) -> Option<Choice>;
+/// Compare two bytes using bitwise arithmetic.
+pub fn byte_equal(a: u8, b: u8) -> Choice;
+/// Compare two byte strings. Differing public lengths yield a false choice.
+pub fn equal(a: &[u8], b: &[u8]) -> Choice;
+/// Compare a public number of initialized bytes at each start. An invalid extent is false.
+pub fn equal_range(a: &[u8], a_start: usize, b: &[u8], b_start: usize, count: usize) -> Choice;
+/// Select the second byte when the choice is one, otherwise the first.
+pub fn select_byte(a: u8, b: u8, c: Choice) -> u8;
